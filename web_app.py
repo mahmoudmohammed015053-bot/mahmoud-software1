@@ -3,6 +3,12 @@ from flask import Flask, send_file, request, jsonify
 import importlib.util
 from ar_translator import translate_log
 import time as _t
+@app.after_request
+def add_cors(response):
+    response.headers["Access-Control-Allow-Origin"] = "*"
+    response.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    response.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    return response
 
 spec = importlib.util.spec_from_file_location("solver", "اخر كود غير مختبر.py")
 solver = importlib.util.module_from_spec(spec)
